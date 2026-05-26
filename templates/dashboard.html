@@ -1,0 +1,313 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - TaskManager{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid px-4">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/dashboard" style="color: var(--primary); font-size: 1.3rem;">
+            <i class="bi bi-kanban-fill"></i> TaskManager
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarOffcanvas">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item"><button class="btn btn-sm btn-link text-decoration-none" id="themeToggle"><i class="bi bi-moon-fill"></i></button></li>
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
+                        <div class="avatar" id="userAvatar" style="width: 32px; height: 32px; font-size: 0.75rem;">U</div>
+                        <span id="userName">User</span>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" href="/profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarOffcanvas">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title fw-bold"><i class="bi bi-kanban-fill me-2" style="color: var(--primary);"></i>TaskManager</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body">
+        <nav class="nav flex-column">
+            <a class="sidebar-link active" href="/dashboard"><i class="bi bi-speedometer2"></i>Dashboard</a>
+            <a class="sidebar-link" href="/profile"><i class="bi bi-person"></i>Profile</a>
+            <a class="sidebar-link text-danger" href="#" id="mobileLogoutBtn"><i class="bi bi-box-arrow-right"></i>Logout</a>
+        </nav>
+    </div>
+</div>
+
+<div class="container-fluid px-4" style="padding-top: 90px;">
+    <div class="row">
+        <div class="col-lg-2 d-none d-lg-block sidebar py-4">
+            <nav class="nav flex-column">
+                <a class="sidebar-link active" href="/dashboard"><i class="bi bi-speedometer2"></i>Dashboard</a>
+                <a class="sidebar-link" href="/profile"><i class="bi bi-person"></i>Profile</a>
+                <a class="sidebar-link text-danger" href="#" id="sidebarLogoutBtn"><i class="bi bi-box-arrow-right"></i>Logout</a>
+            </nav>
+        </div>
+        <div class="col-lg-10 py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h4 class="fw-bold mb-1">Dashboard</h4>
+                    <p class="text-muted mb-0" id="welcomeText">Welcome back!</p>
+                </div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTaskModal">
+                    <i class="bi bi-plus-lg me-2"></i>New Task
+                </button>
+            </div>
+
+            <div class="row g-3 mb-4" id="statsRow">
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-total">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="opacity-75 mb-1">Total Tasks</h6>
+                                <h3 class="fw-bold mb-0" id="statTotal">0</h3>
+                            </div>
+                            <i class="bi bi-kanban fs-2 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-todo">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="opacity-75 mb-1">To Do</h6>
+                                <h3 class="fw-bold mb-0" id="statTodo">0</h3>
+                            </div>
+                            <i class="bi bi-circle fs-2 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-progress">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="opacity-75 mb-1">In Progress</h6>
+                                <h3 class="fw-bold mb-0" id="statInProgress">0</h3>
+                            </div>
+                            <i class="bi bi-arrow-repeat fs-2 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="stat-card stat-completed">
+                        <div class="d-flex justify-content-between align-items-start">
+                            <div>
+                                <h6 class="opacity-75 mb-1">Completed</h6>
+                                <h3 class="fw-bold mb-0" id="statCompleted">0</h3>
+                            </div>
+                            <i class="bi bi-check-circle fs-2 opacity-50"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card p-3 mb-4">
+                <div class="row g-2 align-items-center">
+                    <div class="col-md-4">
+                        <input type="text" class="form-control search-bar" id="searchInput" placeholder="Search tasks...">
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="statusFilter">
+                            <option value="">All Statuses</option>
+                            <option value="Todo">To Do</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Completed">Completed</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select class="form-select" id="priorityFilter">
+                            <option value="">All Priorities</option>
+                            <option value="High">High</option>
+                            <option value="Medium">Medium</option>
+                            <option value="Low">Low</option>
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-select" id="sortBy">
+                            <option value="created_at">Newest</option>
+                            <option value="due_date">Due Date</option>
+                            <option value="priority">Priority</option>
+                            <option value="title">Title</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tasksContainer">
+                <div class="row g-3" id="tasksGrid"></div>
+                <div id="emptyState" class="empty-state d-none">
+                    <i class="bi bi-inbox"></i>
+                    <h5 class="fw-bold">No tasks found</h5>
+                    <p class="text-muted">Create your first task to get started</p>
+                    <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createTaskModal">
+                        <i class="bi bi-plus-lg me-2"></i>Create Task
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Create Task Modal -->
+<div class="modal fade" id="createTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold"><i class="bi bi-plus-circle me-2" style="color: var(--primary);"></i>Create New Task</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="createTaskForm" novalidate>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="taskTitle" placeholder="Enter task title" required maxlength="200">
+                        <div class="invalid-feedback">Title is required</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Description</label>
+                        <textarea class="form-control" id="taskDescription" rows="3" placeholder="Add details..."></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Status</label>
+                            <select class="form-select" id="taskStatus">
+                                <option value="Todo">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Priority</label>
+                            <select class="form-select" id="taskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Due Date</label>
+                        <input type="datetime-local" class="form-control" id="taskDueDate">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveTaskBtn">
+                    <span class="spinner-border spinner-border-sm d-none me-2" id="saveTaskSpinner"></span>
+                    Create Task
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Task Modal -->
+<div class="modal fade" id="editTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2" style="color: var(--primary);"></i>Edit Task</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editTaskForm" novalidate>
+                    <input type="hidden" id="editTaskId">
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" id="editTaskTitle" required maxlength="200">
+                        <div class="invalid-feedback">Title is required</div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Description</label>
+                        <textarea class="form-control" id="editTaskDescription" rows="3"></textarea>
+                    </div>
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Status</label>
+                            <select class="form-select" id="editTaskStatus">
+                                <option value="Todo">To Do</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label fw-medium">Priority</label>
+                            <select class="form-select" id="editTaskPriority">
+                                <option value="Low">Low</option>
+                                <option value="Medium">Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Due Date</label>
+                        <input type="datetime-local" class="form-control" id="editTaskDueDate">
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="updateTaskBtn">
+                    <span class="spinner-border spinner-border-sm d-none me-2" id="updateTaskSpinner"></span>
+                    Update Task
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Confirmation Modal -->
+<div class="modal fade" id="deleteTaskModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header border-0 pb-0">
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body text-center pt-0">
+                <div class="mb-3">
+                    <i class="bi bi-exclamation-triangle-fill text-danger" style="font-size: 3rem;"></i>
+                </div>
+                <h5 class="fw-bold">Delete Task?</h5>
+                <p class="text-muted">This action cannot be undone.</p>
+                <input type="hidden" id="deleteTaskId">
+            </div>
+            <div class="modal-footer border-0 justify-content-center pt-0">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-danger" id="confirmDeleteBtn">
+                    <span class="spinner-border spinner-border-sm d-none me-2" id="deleteTaskSpinner"></span>
+                    Delete
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Task Detail Modal -->
+<div class="modal fade" id="taskDetailModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Task Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="taskDetailBody">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="btn btn-primary" id="detailEditBtn"><i class="bi bi-pencil me-2"></i>Edit</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

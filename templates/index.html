@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+{% block title %}TaskManager - Organize Your Work{% endblock %}
+{% block content %}
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="/" style="color: var(--primary); font-size: 1.5rem;">
+            <i class="bi bi-kanban-fill"></i> TaskManager
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center gap-2">
+                <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+                <li class="nav-item"><a class="btn btn-primary ms-2" href="/login"><i class="bi bi-box-arrow-in-right me-2"></i>Get Started</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-gradient text-white py-5" style="padding-top: 120px !important;">
+    <div class="container py-5">
+        <div class="row align-items-center">
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <h1 class="display-3 fw-bold mb-4" style="line-height: 1.2;">Organize Your Tasks,<br><span style="opacity: 0.9;">Boost Your Productivity</span></h1>
+                <p class="lead mb-4" style="opacity: 0.9;">A modern, intuitive task management application designed to help you stay organized, track progress, and accomplish more every day.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="/register" class="btn btn-light btn-lg fw-semibold" style="color: var(--primary);"><i class="bi bi-rocket-takeoff me-2"></i>Start Free</a>
+                    <a href="/login" class="btn btn-outline-light btn-lg"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</a>
+                </div>
+                <div class="mt-4 d-flex gap-4 text-white-50">
+                    <div><i class="bi bi-check-circle-fill me-1"></i> Free Forever</div>
+                    <div><i class="bi bi-check-circle-fill me-1"></i> No Credit Card</div>
+                    <div><i class="bi bi-check-circle-fill me-1"></i> Easy Setup</div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card bg-white text-dark p-4 shadow-lg" style="border-radius: 24px; transform: rotate(-2deg);">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="avatar" style="width: 36px; height: 36px; font-size: 0.875rem;">JD</div>
+                        <div><div class="fw-semibold">John Doe</div><div class="text-muted small">Product Manager</div></div>
+                    </div>
+                    <div class="d-flex gap-2 mb-3">
+                        <span class="badge bg-primary">8 Tasks</span>
+                        <span class="badge bg-success">5 Done</span>
+                        <span class="badge bg-warning text-dark">3 Pending</span>
+                    </div>
+                    <div class="list-group list-group-flush">
+                        <div class="list-group-item d-flex align-items-center gap-2 px-0">
+                            <i class="bi bi-circle text-warning"></i>
+                            <span class="flex-grow-1">Review Q3 roadmap</span>
+                            <span class="badge bg-danger">High</span>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center gap-2 px-0">
+                            <i class="bi bi-check-circle-fill text-success"></i>
+                            <span class="flex-grow-1 text-decoration-line-through text-muted">Team standup</span>
+                            <span class="badge bg-secondary">Done</span>
+                        </div>
+                        <div class="list-group-item d-flex align-items-center gap-2 px-0">
+                            <i class="bi bi-circle text-primary"></i>
+                            <span class="flex-grow-1">Update documentation</span>
+                            <span class="badge bg-warning text-dark">Medium</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="py-5 my-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">Everything You Need</h2>
+            <p class="text-muted lead">Powerful features to manage your tasks efficiently</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="feature-icon bg-primary bg-opacity-10 text-primary mx-auto"><i class="bi bi-kanban"></i></div>
+                    <h5 class="fw-bold">Task Management</h5>
+                    <p class="text-muted mb-0">Create, organize, and track tasks with statuses, priorities, and due dates.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="feature-icon bg-success bg-opacity-10 text-success mx-auto"><i class="bi bi-graph-up-arrow"></i></div>
+                    <h5 class="fw-bold">Progress Tracking</h5>
+                    <p class="text-muted mb-0">Visual statistics and dashboards to monitor your productivity at a glance.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="feature-icon bg-warning bg-opacity-10 text-warning mx-auto"><i class="bi bi-shield-check"></i></div>
+                    <h5 class="fw-bold">Secure & Private</h5>
+                    <p class="text-muted mb-0">JWT authentication ensures your data stays safe and private.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="feature-icon bg-info bg-opacity-10 text-info mx-auto"><i class="bi bi-search"></i></div>
+                    <h5 class="fw-bold">Smart Search</h5>
+                    <p class="text-muted mb-0">Quickly find tasks with powerful search and filter capabilities.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="feature-icon bg-danger bg-opacity-10 text-danger mx-auto"><i class="bi bi-bell"></i></div>
+                    <h5 class="fw-bold">Real-time Updates</h5>
+                    <p class="text-muted mb-0">See task changes instantly with WebSocket-powered real-time sync.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 p-4 text-center">
+                    <div class="feature-icon bg-secondary bg-opacity-10 text-secondary mx-auto"><i class="bi bi-phone"></i></div>
+                    <h5 class="fw-bold">Responsive Design</h5>
+                    <p class="text-muted mb-0">Works seamlessly on desktop, tablet, and mobile devices.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="how-it-works" class="py-5 my-5" style="background: rgba(99,102,241,0.03);">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="fw-bold mb-3">How It Works</h2>
+            <p class="text-muted lead">Get started in three simple steps</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+            <div class="col-md-4 text-center">
+                <div class="display-4 fw-bold text-primary mb-3">01</div>
+                <h5 class="fw-bold">Create Account</h5>
+                <p class="text-muted">Sign up in seconds with just a username, email, and password.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="display-4 fw-bold text-primary mb-3">02</div>
+                <h5 class="fw-bold">Add Tasks</h5>
+                <p class="text-muted">Create tasks with titles, descriptions, priorities, and due dates.</p>
+            </div>
+            <div class="col-md-4 text-center">
+                <div class="display-4 fw-bold text-primary mb-3">03</div>
+                <h5 class="fw-bold">Track Progress</h5>
+                <p class="text-muted">Monitor your tasks, filter by status, and celebrate completions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-4 border-top">
+    <div class="container text-center text-muted">
+        <p class="mb-0">&copy; 2024 TaskManager. Built for internship projects.</p>
+    </div>
+</footer>
+{% endblock %}
